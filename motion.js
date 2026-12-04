@@ -353,12 +353,12 @@ export function initThemeToggle() {
     const toggleButtons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
     if (!toggleButtons.length) return;
 
-    const systemLightQuery = window.matchMedia('(prefers-color-scheme: light)');
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
     function getCurrentTheme() {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored === 'light' || stored === 'dark') return stored;
-        return systemLightQuery.matches ? 'light' : 'dark';
+        return 'light';
     }
 
     function applyTheme(theme) {
@@ -366,6 +366,9 @@ export function initThemeToggle() {
             document.documentElement.setAttribute('data-theme', 'light');
         } else {
             document.documentElement.removeAttribute('data-theme');
+        }
+        if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', theme === 'light' ? '#FAF9F5' : '#0E1513');
         }
         toggleButtons.forEach((btn) => {
             const icon = btn.querySelector('.material-symbols-rounded');
@@ -376,12 +379,6 @@ export function initThemeToggle() {
     }
 
     applyTheme(getCurrentTheme());
-
-    systemLightQuery.addEventListener('change', (e) => {
-        if (!localStorage.getItem(STORAGE_KEY)) {
-            applyTheme(e.matches ? 'light' : 'dark');
-        }
-    });
 
     toggleButtons.forEach((btn) => {
         btn.addEventListener('click', () => {

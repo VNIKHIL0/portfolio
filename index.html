@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nikhil V | AI Engineer &amp; Solutions Developer</title>
     <meta name="description" content="Portfolio of Nikhil V — AI Engineer and Full-Stack Solutions Developer building production healthcare tools, on-device local LLMs, and autonomous developer agents.">
-    <meta name="theme-color" content="#0E1513">
+    <meta name="theme-color" content="#FAF9F5">
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website">
@@ -48,11 +48,12 @@
         (function () {
             try {
                 var stored = localStorage.getItem('nv-theme');
-                var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-                if (stored === 'light' || (!stored && prefersLight)) {
+                if (stored !== 'dark') {
                     document.documentElement.setAttribute('data-theme', 'light');
                 }
-            } catch (e) {}
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 document.documentElement.classList.add('m3-motion-ready');
             }
@@ -101,8 +102,8 @@
             </div>
 
             <div class="m3-app-bar__actions">
-                <button type="button" class="m3-icon-btn" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
-                    <span class="material-symbols-rounded" aria-hidden="true">light_mode</span>
+                <button type="button" class="m3-icon-btn" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="true">
+                    <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
                 </button>
                 <a href="#contact" class="m3-btn m3-btn--tonal m3-btn--compact m3-app-bar__cta">
                     <span class="m3-btn__label">Contact Me</span>
@@ -144,8 +145,8 @@
         </nav>
         <div class="m3-drawer__divider"></div>
         <div class="m3-drawer__footer">
-            <button type="button" class="m3-btn m3-btn--outlined" style="width: 100%;" data-theme-toggle>
-                <span class="material-symbols-rounded m3-btn__icon" aria-hidden="true">light_mode</span>
+            <button type="button" class="m3-btn m3-btn--outlined" style="width: 100%;" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="true">
+                <span class="material-symbols-rounded m3-btn__icon" aria-hidden="true">dark_mode</span>
                 <span class="m3-btn__label">Toggle Theme</span>
             </button>
         </div>
