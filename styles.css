@@ -1,0 +1,607 @@
+/* ==========================================================================
+   Portfolio Layout & Material 3 Expressive Typography / Section Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: transparent;
+    color: var(--on-surface-variant);
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+/* Skip to content link (accessible keyboard entry) */
+.m3-skip-link {
+    position: fixed;
+    top: -64px;
+    left: 16px;
+    z-index: 300;
+    padding: 12px 20px;
+    border-radius: var(--shape-full);
+    background-color: var(--primary);
+    color: var(--on-primary);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: top 180ms var(--spring-effects);
+}
+
+.m3-skip-link:focus-visible {
+    top: 16px;
+    outline: 3px solid var(--on-surface);
+    outline-offset: 2px;
+}
+
+/* Type Scale */
+.m3-display-large {
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--on-surface);
+}
+
+.m3-display-small {
+    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--on-surface);
+}
+
+.m3-headline-medium {
+    font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--on-surface);
+}
+
+.m3-title-large {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--on-surface);
+}
+
+.m3-body-large {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 400;
+    color: var(--on-surface-variant);
+}
+
+.m3-body-medium {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--on-surface-variant);
+}
+
+.m3-label-large {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+/* Container & Section Spacing */
+.m3-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-3);
+}
+
+.m3-section {
+    padding-block: var(--space-9);
+}
+
+@media (min-width: 768px) {
+    .m3-section {
+        padding-block: var(--space-15);
+    }
+}
+
+.m3-section-header {
+    margin-bottom: var(--space-5);
+    transform-origin: left center;
+}
+
+.m3-section-eyebrow {
+    display: block;
+    color: var(--primary);
+    margin-bottom: var(--space-1);
+}
+
+.m3-section-subtitle {
+    margin-top: var(--space-2);
+    max-width: 620px;
+}
+
+.m3-section-header.is-shared-target,
+h2.is-shared-target {
+    animation: m3-shared-target var(--spring-spatial-duration) var(--spring-spatial);
+}
+
+@keyframes m3-shared-target {
+    0% {
+        opacity: 0.6;
+        transform: translate3d(0, 10px, 0) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section (Portrait Cutout in Flat M3 Cookie + Floating Chips + Stats)
+   -------------------------------------------------------------------------- */
+.m3-hero {
+    position: relative;
+    min-height: 100vh;
+    padding-top: calc(var(--app-bar-height) + var(--space-4));
+    padding-bottom: var(--space-9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.m3-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+    width: 100%;
+}
+
+@media (min-width: 960px) {
+    .m3-hero-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--space-6);
+    }
+
+    .m3-hero-copy {
+        grid-column: span 7 / span 7;
+    }
+
+    .m3-hero-media {
+        grid-column: span 5 / span 5;
+    }
+}
+
+.m3-hero-subtext {
+    margin-top: var(--space-3);
+    max-width: 600px;
+}
+
+.m3-hero-actions {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+@media (min-width: 640px) {
+    .m3-hero-actions {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+/* 3 Stat Tiles below hero buttons */
+.m3-stats-row {
+    margin-top: var(--space-4);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+}
+
+@media (min-width: 560px) {
+    .m3-stats-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.m3-stat-tile {
+    background-color: var(--surface-container);
+    border-radius: var(--shape-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.m3-stat-tile__label {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--on-surface-variant);
+}
+
+/* Portrait Stage: Real photo inside smooth rotating/morphing Pixel shapes */
+.m3-hero-media {
+    display: flex;
+    justify-content: center;
+    padding-top: 16px;
+}
+
+.m3-portrait-stage {
+    position: relative;
+    width: min(352px, 84vw);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.m3-avatar-ring {
+    position: relative;
+    width: min(320px, 76vw);
+    aspect-ratio: 1 / 1;
+    transition: transform var(--spring-spatial-duration) var(--spring-spatial);
+    will-change: transform;
+}
+
+.m3-avatar-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.m3-avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: url(#m3-avatar-clip);
+}
+
+.m3-avatar-outline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.m3-avatar-outline path {
+    stroke: var(--outline-variant);
+    transition: stroke var(--spring-effects-duration) var(--spring-effects);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .m3-avatar-ring:hover {
+        transform: scale(1.02);
+    }
+
+    .m3-avatar-ring:hover .m3-avatar-outline path {
+        stroke: var(--outline);
+    }
+}
+
+/* Subtle Scroll Indicator */
+.m3-scroll-cue-wrap {
+    margin-top: var(--space-6);
+    display: flex;
+    justify-content: center;
+}
+
+.m3-scroll-cue {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--shape-full);
+    border: 1px solid var(--outline-variant);
+    color: var(--on-surface-variant);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition:
+        border-color var(--spring-effects-duration) var(--spring-effects),
+        color var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-scroll-cue .material-symbols-rounded {
+    animation: m3-chevron-bob 2.2s var(--spring-spatial) infinite alternate;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .m3-scroll-cue:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+}
+
+.m3-scroll-cue:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+@keyframes m3-chevron-bob {
+    0% { transform: translate3d(0, -2px, 0); }
+    100% { transform: translate3d(0, 3px, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   Services, Projects Filter Row, About & Skills
+   -------------------------------------------------------------------------- */
+.m3-services-grid,
+.m3-skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+    .m3-services-grid,
+    .m3-skills-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.m3-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--shape-sm);
+    background-color: var(--secondary-container);
+    color: var(--on-secondary-container);
+    margin-bottom: var(--space-2);
+}
+
+.m3-service-card__title {
+    margin-bottom: var(--space-1);
+}
+
+/* Project Filters */
+.m3-project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+}
+
+/* About 2-Column Layout */
+.m3-about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+}
+
+@media (min-width: 900px) {
+    .m3-about-grid {
+        grid-template-columns: 1.1fr 1fr;
+        align-items: stretch;
+    }
+}
+
+.m3-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.m3-timeline-item__period {
+    display: inline-block;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.m3-timeline-item__place {
+    color: var(--on-surface-variant);
+    margin-bottom: 8px;
+}
+
+/* Skills Chips */
+.m3-skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   Contact Two-Column Layout
+   -------------------------------------------------------------------------- */
+.m3-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+}
+
+@media (min-width: 900px) {
+    .m3-contact-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: var(--space-6);
+    }
+}
+
+.m3-contact-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-3);
+}
+
+.m3-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.m3-contact-form__submit {
+    align-self: flex-start;
+}
+
+.is-spinning {
+    animation: m3-spin 900ms linear infinite;
+}
+
+@keyframes m3-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.m3-footer {
+    background-color: var(--surface-container-low);
+    border-top: 1px solid var(--outline-variant);
+    padding-block: var(--space-5);
+}
+
+.m3-footer__inner {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.m3-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.m3-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.m3-footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: 12px;
+    border-radius: var(--shape-full);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    transition: color var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-footer__link:hover {
+    color: var(--primary);
+}
+
+.m3-footer__link:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.m3-footer__socials {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.m3-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--outline-variant);
+}
+
+/* --------------------------------------------------------------------------
+   Circular Theme View Transition
+   -------------------------------------------------------------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* --------------------------------------------------------------------------
+   Hero & Scroll Motion States (transform + opacity only)
+   -------------------------------------------------------------------------- */
+html.m3-motion-ready [data-m3-hero] {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    will-change: transform, opacity;
+}
+
+html.m3-motion-ready [data-m3-hero].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+        transform var(--spring-spatial-duration) var(--spring-spatial) var(--m3-delay, 0ms),
+        opacity var(--spring-effects-duration) var(--spring-effects) var(--m3-delay, 0ms);
+}
+
+html.m3-motion-ready [data-m3-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    will-change: transform, opacity;
+}
+
+html.m3-motion-ready [data-m3-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+        transform var(--spring-spatial-duration) var(--spring-spatial) var(--m3-delay, 0ms),
+        opacity var(--spring-effects-duration) var(--spring-effects) var(--m3-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.m3-motion-ready [data-m3-hero],
+    html.m3-motion-ready [data-m3-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .m3-project-media img,
+    .m3-scroll-cue .material-symbols-rounded,
+    .is-spinning {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .m3-section-header.is-shared-target {
+        animation: none !important;
+    }
+}

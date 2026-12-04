@@ -1,0 +1,87 @@
+/* ==========================================================================
+   M3 Chips Component (Assist, Filter, and Hero Floating Status Chips)
+   ========================================================================== */
+
+/* M3 Assist Chip (non-interactive tech tag) */
+.m3-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 6px 12px;
+    border-radius: var(--shape-chip);
+    background-color: var(--surface-container-highest);
+    color: var(--on-surface-variant);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* M3 Interactive Filter Chip (48px minimum touch target via wrapper or min-height) */
+.m3-filter-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: var(--shape-chip);
+    border: 1px solid var(--outline-variant);
+    background-color: transparent;
+    color: var(--on-surface-variant);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        background-color var(--spring-effects-duration) var(--spring-effects),
+        color var(--spring-effects-duration) var(--spring-effects),
+        border-color var(--spring-effects-duration) var(--spring-effects),
+        border-radius var(--spring-spatial-duration) var(--spring-spatial),
+        transform var(--spring-spatial-duration) var(--spring-spatial);
+}
+
+.m3-filter-chip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .m3-filter-chip:hover::before {
+        opacity: var(--state-hover);
+    }
+}
+
+.m3-filter-chip:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.m3-filter-chip:active {
+    transform: scale(0.97);
+}
+
+.m3-filter-chip.is-selected {
+    background-color: var(--secondary-container);
+    color: var(--on-secondary-container);
+    border-color: transparent;
+}
+
+.m3-filter-chip__check {
+    font-size: 18px;
+    display: none;
+}
+
+.m3-filter-chip.is-selected .m3-filter-chip__check {
+    display: inline-flex;
+}

@@ -1,0 +1,113 @@
+/* ==========================================================================
+   M3 Modal Navigation Drawer Component (Mobile)
+   - surface-container-low sheet, 16px right radius, modal scrim
+   ========================================================================== */
+
+.m3-drawer-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background-color: rgba(0, 0, 0, 0.52);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-drawer-scrim.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.m3-drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 90;
+    width: min(320px, 84vw);
+    padding: 20px 12px 24px;
+    border-radius: 0 16px 16px 0;
+    background-color: var(--surface-container-low);
+    color: var(--on-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transform: translate3d(-104%, 0, 0);
+    pointer-events: none;
+    transition: transform var(--spring-spatial-duration) var(--spring-spatial);
+    will-change: transform;
+}
+
+.m3-drawer.is-open {
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+}
+
+.m3-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px 12px 16px;
+}
+
+.m3-drawer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.m3-drawer__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 16px;
+    border-radius: var(--shape-full);
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        background-color var(--spring-effects-duration) var(--spring-effects),
+        color var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-drawer__item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-drawer__item:hover::before {
+    opacity: var(--state-hover);
+}
+
+.m3-drawer__item:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.m3-drawer__item.is-active {
+    background-color: var(--secondary-container);
+    color: var(--on-secondary-container);
+}
+
+.m3-drawer__divider {
+    height: 1px;
+    background-color: var(--outline-variant);
+    margin: 12px 16px;
+}
+
+.m3-drawer__footer {
+    margin-top: auto;
+    padding: 0 12px;
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="tileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#242B2A"/>
+      <stop offset="100%" stop-color="#1A211F"/>
+    </linearGradient>
+    <radialGradient id="tonalWash" cx="65%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#005048" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#242B2A" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="screenClip">
+      <rect x="204" y="34" width="192" height="332" rx="30"/>
+    </clipPath>
+  </defs>
+
+  <rect width="600" height="400" fill="url(#tileBg)"/>
+  <rect width="600" height="400" fill="url(#tonalWash)"/>
+
+  <!-- Pixel Phone Frame (40px rounded bezel) -->
+  <rect x="192" y="22" width="216" height="356" rx="40" fill="#111615" stroke="#3F4947" stroke-width="1.5"/>
+  <rect x="408" y="108" width="2.5" height="34" rx="1.25" fill="#3F4947"/>
+  <rect x="408" y="154" width="2.5" height="52" rx="1.25" fill="#3F4947"/>
+
+  <g clip-path="url(#screenClip)">
+    <rect x="204" y="34" width="192" height="332" fill="#0E1513"/>
+    <circle cx="300" cy="48" r="4.5" fill="#1A211F"/>
+
+    <!-- Header -->
+    <text x="220" y="76" fill="#DDE4E1" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="14" font-weight="600">FineTune Studio</text>
+    <rect x="328" y="63" width="52" height="18" rx="9" fill="#242B2A"/>
+    <text x="339" y="75" fill="#ADCAE6" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="9" font-weight="500">LoRA</text>
+
+    <!-- Loss Curve Card -->
+    <rect x="218" y="92" width="164" height="118" rx="20" fill="#1A211F"/>
+    <text x="232" y="114" fill="#BEC9C5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="10">Validation Loss</text>
+    <text x="232" y="136" fill="#53DBC9" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="20" font-weight="600">0.412</text>
+    <path d="M232 190 C252 162, 278 156, 304 148 C328 142, 348 139, 368 137" fill="none" stroke="#53DBC9" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="368" cy="137" r="4" fill="#53DBC9"/>
+
+    <!-- Run Settings Chips -->
+    <rect x="218" y="220" width="78" height="44" rx="14" fill="#242B2A"/>
+    <text x="230" y="238" fill="#BEC9C5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="9">Rank</text>
+    <text x="230" y="254" fill="#DDE4E1" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="12" font-weight="500">r = 16</text>
+
+    <rect x="304" y="220" width="78" height="44" rx="14" fill="#242B2A"/>
+    <text x="316" y="238" fill="#BEC9C5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="9">Precision</text>
+    <text x="316" y="254" fill="#DDE4E1" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="12" font-weight="500">4-bit</text>
+
+    <!-- Training Progress -->
+    <rect x="218" y="274" width="164" height="62" rx="18" fill="#1A211F"/>
+    <text x="232" y="296" fill="#DDE4E1" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="11" font-weight="500">Epoch 3 of 3</text>
+    <text x="336" y="296" fill="#53DBC9" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="11" font-weight="500">88%</text>
+    <rect x="232" y="310" width="136" height="6" rx="3" fill="#2F3634"/>
+    <rect x="232" y="310" width="118" height="6" rx="3" fill="#53DBC9"/>
+
+    <rect x="272" y="354" width="56" height="3.5" rx="1.75" fill="#899390" opacity="0.6"/>
+  </g>
+</svg>

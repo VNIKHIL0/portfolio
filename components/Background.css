@@ -1,0 +1,114 @@
+/* ==========================================================================
+   PixelOS Wallpaper Background Component
+   - 3 crisp flat organic SVG shapes per view (no blur, glow, gradients, or grain)
+   - Positioned in outer corners/margins so body text sits on clean surface
+   - Animates only transform and opacity
+   ========================================================================== */
+
+.m3-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background-color: var(--surface);
+    transition: background-color var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-bg__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.m3-bg__parallax {
+    transform: translate3d(
+        var(--ptr-x, 0px),
+        calc(var(--scroll-y, 0px) + var(--ptr-y, 0px)),
+        0
+    );
+    will-change: transform;
+}
+
+.m3-bg__morph {
+    transform:
+        translate3d(var(--sec-x, 0px), var(--sec-y, 0px), 0)
+        scale(var(--sec-scale, 1))
+        rotate(var(--sec-rot, 0deg));
+    transition: transform 600ms var(--spring-spatial);
+    will-change: transform;
+}
+
+.m3-bg__float {
+    animation: m3-bg-float var(--float-dur, 18s) ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.m3-bg__spin {
+    animation: m3-bg-spin 42s linear infinite;
+    will-change: transform;
+}
+
+@keyframes m3-bg-float {
+    0% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg);
+    }
+    100% {
+        transform: translate3d(var(--float-x, 8px), var(--float-y, -7px), 0) rotate(var(--float-rot, 2.5deg));
+    }
+}
+
+@keyframes m3-bg-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.m3-bg__path {
+    fill: var(--shape-fill, var(--primary-container));
+    opacity: var(--shape-opacity, 0.5);
+    transition:
+        fill var(--spring-effects-duration) var(--spring-effects),
+        opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+@media (max-width: 767px) {
+    .m3-bg__mobile-offset {
+        transform: translate3d(var(--mob-x, 0px), var(--mob-y, 0px), 0) scale(1.18);
+    }
+}
+
+:root[data-theme="light"] .m3-bg__shape[data-light-token="primary-container"] .m3-bg__path {
+    fill: color-mix(in srgb, var(--primary-container) 82%, var(--primary) 18%);
+    opacity: 0.92;
+}
+
+:root[data-theme="light"] .m3-bg__shape[data-light-token="secondary-container"] .m3-bg__path {
+    fill: color-mix(in srgb, var(--secondary-container) 74%, var(--primary) 26%);
+    opacity: 0.88;
+}
+
+:root[data-theme="light"] .m3-bg__shape[data-light-token="tertiary-container"] .m3-bg__path {
+    fill: color-mix(in srgb, var(--tertiary-container) 74%, var(--tertiary) 26%);
+    opacity: 0.90;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .m3-bg__float,
+    .m3-bg__spin {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .m3-bg__parallax {
+        transform: none !important;
+    }
+
+    .m3-bg__morph,
+    .m3-bg__path {
+        transition: none !important;
+    }
+}

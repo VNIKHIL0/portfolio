@@ -1,0 +1,183 @@
+/* ==========================================================================
+   M3 Top App Bar Component
+   - Transparent at top (scrollY === 0) so background shapes flow seamlessly behind it
+   - On scroll: transitions to surface-container + 1px outline-variant bottom border
+   - 4 segmented tabs (Services, Work, About, Skills) with sliding active pill
+   ========================================================================== */
+
+.m3-app-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    height: var(--app-bar-height);
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+        background-color var(--spring-effects-duration) var(--spring-effects),
+        border-color var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-app-bar.is-scrolled {
+    background-color: var(--surface-container);
+    border-bottom-color: var(--outline-variant);
+}
+
+.m3-app-bar__inner {
+    max-width: var(--container-max);
+    height: 100%;
+    margin-inline: auto;
+    padding-inline: var(--space-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.m3-app-bar__left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.m3-app-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.m3-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: 8px;
+    border-radius: var(--shape-full);
+    font-family: var(--font-sans);
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--on-surface);
+    text-decoration: none;
+}
+
+.m3-brand__dot {
+    color: var(--primary);
+}
+
+.m3-brand:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Hamburger menu visible on mobile only */
+.m3-icon-btn.m3-menu-btn {
+    display: inline-flex;
+}
+
+@media (min-width: 768px) {
+    .m3-icon-btn.m3-menu-btn {
+        display: none;
+    }
+}
+
+/* M3 Segmented / Tab Navigation with Sliding Active Pill */
+.m3-tabs {
+    position: relative;
+    display: none;
+    align-items: center;
+    gap: 4px;
+}
+
+@media (min-width: 768px) {
+    .m3-tabs {
+        display: flex;
+    }
+}
+
+.m3-tabs__indicator {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 40px;
+    width: var(--ind-w, 0px);
+    transform: translate3d(var(--ind-x, 0px), -50%, 0);
+    border-radius: var(--shape-full);
+    background-color: var(--secondary-container);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition:
+        transform var(--spring-spatial-duration) var(--spring-spatial),
+        width var(--spring-spatial-duration) var(--spring-spatial),
+        opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-tabs__indicator.is-visible {
+    opacity: 1;
+}
+
+.m3-tab {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: var(--shape-full);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-tab::before {
+    content: "";
+    position: absolute;
+    inset: 4px 0;
+    border-radius: var(--shape-full);
+    background-color: var(--on-surface);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .m3-tab:hover {
+        color: var(--on-surface);
+    }
+    .m3-tab:hover::before {
+        opacity: var(--state-hover);
+    }
+}
+
+.m3-tab:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.m3-tab:focus-visible::before {
+    opacity: var(--state-focus);
+}
+
+.m3-tab:active::before {
+    opacity: var(--state-pressed);
+}
+
+.m3-tab.is-active {
+    color: var(--on-secondary-container);
+}
+
+@media (max-width: 479px) {
+    .m3-app-bar__cta {
+        display: none;
+    }
+}

@@ -1,0 +1,205 @@
+/* ==========================================================================
+   M3 Expressive Button Component
+   Variants: filled, tonal, outlined, text
+   ========================================================================== */
+
+.m3-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: var(--shape-full);
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(var(--btn-scale, 1));
+    transition:
+        transform var(--spring-spatial-duration) var(--spring-spatial),
+        border-radius var(--spring-spatial-duration) var(--spring-spatial),
+        background-color var(--spring-effects-duration) var(--spring-effects),
+        color var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-btn--lg {
+    min-height: 56px;
+    padding: 0 32px;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.m3-btn--compact {
+    min-height: 48px;
+    padding: 0 20px;
+}
+
+/* M3 State Layer (::before overlay of currentColor / on-color) */
+.m3-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .m3-btn:hover::before {
+        opacity: var(--state-hover);
+    }
+}
+
+.m3-btn:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.m3-btn:focus-visible::before {
+    opacity: var(--state-focus);
+}
+
+/* M3 Expressive Press: shape morph pill -> 16px with spring, then back */
+.m3-btn.is-pressed,
+.m3-btn:active {
+    border-radius: var(--shape-md);
+    --btn-scale: 0.98;
+}
+
+.m3-btn.is-pressed::before,
+.m3-btn:active::before {
+    opacity: var(--state-pressed);
+}
+
+.m3-btn__label,
+.m3-btn__icon {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Filled (Primary) */
+.m3-btn--filled {
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+/* Tonal (Secondary Container) */
+.m3-btn--tonal {
+    background-color: var(--secondary-container);
+    color: var(--on-secondary-container);
+}
+
+/* Outlined */
+.m3-btn--outlined {
+    background-color: transparent;
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--outline);
+}
+
+/* Text Button (with trailing arrow nudge) */
+.m3-btn--text {
+    background-color: transparent;
+    color: var(--primary);
+    padding: 0 16px;
+    margin-inline: -16px;
+    min-height: 48px;
+}
+
+.m3-btn--text .m3-btn__arrow {
+    font-size: 20px;
+    transition: transform var(--spring-spatial-duration) var(--spring-spatial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .m3-btn--text:hover .m3-btn__arrow {
+        transform: translate3d(4px, 0, 0);
+    }
+}
+
+/* Shared Ripple Layer */
+.m3-ripple {
+    position: absolute;
+    border-radius: 9999px;
+    background-color: currentColor;
+    pointer-events: none;
+    transform: scale(0);
+    opacity: 0;
+    z-index: 0;
+    will-change: transform, opacity;
+}
+
+/* M3 Icon Button (48x48 minimum touch target) */
+.m3-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    border-radius: var(--shape-full);
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        color var(--spring-effects-duration) var(--spring-effects),
+        border-radius var(--spring-spatial-duration) var(--spring-spatial),
+        transform var(--spring-spatial-duration) var(--spring-spatial);
+}
+
+.m3-icon-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--on-surface);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .m3-icon-btn:hover {
+        color: var(--primary);
+    }
+    .m3-icon-btn:hover::before {
+        opacity: var(--state-hover);
+    }
+}
+
+.m3-icon-btn:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.m3-icon-btn:focus-visible::before {
+    opacity: var(--state-focus);
+}
+
+.m3-icon-btn.is-pressed,
+.m3-icon-btn:active {
+    border-radius: var(--shape-md);
+    transform: scale(0.95);
+}
+
+.m3-icon-btn.is-pressed::before,
+.m3-icon-btn:active::before {
+    opacity: var(--state-pressed);
+}

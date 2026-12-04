@@ -1,253 +1,339 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nikhil V | AI Engineer & Solutions Developer</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Nikhil V | AI Engineer &amp; Solutions Developer</title>
+    <meta name="description" content="Portfolio of Nikhil V — AI Engineer and Full-Stack Solutions Developer building production healthcare tools, on-device local LLMs, and autonomous developer agents.">
+    <meta name="theme-color" content="#0E1513">
 
-    <!-- Google Fonts: Space Grotesk & Inter -->
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nikhil V | AI Engineer &amp; Solutions Developer">
+    <meta property="og:description" content="AI Engineer and Full-Stack Developer crafting intelligent, high-performance solutions like DIQE, QEXI, GitOps Agent, and DentB.">
+    <meta property="og:image" content="./images/og-card.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nikhil V | AI Engineer &amp; Solutions Developer">
+    <meta name="twitter:description" content="AI Engineer and Full-Stack Developer crafting intelligent, high-performance solutions.">
+    <meta name="twitter:image" content="./images/og-card.svg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+
+    <!-- Fonts (Preconnect + Preload + Google Sans Flex / Roboto Flex / Material Symbols Rounded) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,400..700&family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,400..700&family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
 
-    <!-- Animate On Scroll (AOS) Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- JSON-LD Person Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nikhil V",
+        "jobTitle": "AI Engineer & Solutions Developer",
+        "email": "mailto:vnikhilpatil@gmail.com",
+        "url": "https://diqe.in",
+        "sameAs": [
+            "https://github.com/VNIKHIL0",
+            "https://www.linkedin.com/in/nikhil-v-/",
+            "https://instagram.com/nik_gud_soul"
+        ]
+    }
+    </script>
 
-    <!-- Custom Styles & Theme -->
-    <style>
-        /* Tech-focused, AI-centric Color Palette */
-        :root {
-            --bg-color: #0a0a0a;
-            --text-color-primary: #f5f5f5;
-            --text-color-secondary: #a3a3a3;
-            --accent-color: #00f5c3; /* Vibrant Tech Green */
-            --accent-color-hover: #00d9ad;
-            --card-bg-color: #1a1a1a;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --header-bg: rgba(10, 10, 10, 0.8);
-        }
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('nv-theme');
+                var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+                if (stored === 'light' || (!stored && prefersLight)) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {}
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('m3-motion-ready');
+            }
+        })();
+    </script>
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            background-image: radial-gradient(var(--text-color-secondary) 0.5px, transparent 0.5px);
-            background-size: 20px 20px;
-            color: var(--text-color-secondary);
-        }
-        
-        h1, h2, h3, .text-primary { 
-            font-family: 'Space Grotesk', sans-serif;
-            color: var(--text-color-primary); 
-        }
-
-        .glass-nav {
-            background-color: var(--header-bg);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-        }
-        
-        .btn-primary {
-            background-color: var(--accent-color);
-            color: #0a0a0a;
-            font-family: 'Space Grotesk', sans-serif;
-            transition: all 0.2s ease-in-out;
-        }
-        .btn-primary:hover {
-            background-color: var(--accent-color-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(0, 245, 195, 0.3);
-        }
-        .btn-secondary {
-            border: 1px solid var(--border-color);
-            color: var(--text-color-primary);
-            font-family: 'Space Grotesk', sans-serif;
-            transition: all 0.2s ease-in-out;
-        }
-        .btn-secondary:hover {
-            background-color: var(--border-color);
-        }
-
-        /* Typing cursor effect */
-        .typing-cursor {
-            border-right: 2px solid var(--accent-color);
-            animation: blink 1s step-end infinite;
-        }
-
-        @keyframes blink {
-            from, to { border-color: transparent }
-            50% { border-color: var(--accent-color); }
-        }
-
-        .project-card:hover .project-image {
-            transform: scale(1.05);
-        }
-
-    </style>
+    <!-- Material 3 Tokens, Component Styles & Layout -->
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./components/Background.css">
+    <link rel="stylesheet" href="./components/Splash.css">
+    <link rel="stylesheet" href="./components/AppBar.css">
+    <link rel="stylesheet" href="./components/NavigationDrawer.css">
+    <link rel="stylesheet" href="./components/Button.css">
+    <link rel="stylesheet" href="./components/Card.css">
+    <link rel="stylesheet" href="./components/Chip.css">
+    <link rel="stylesheet" href="./components/Dialog.css">
+    <link rel="stylesheet" href="./components/TextField.css">
+    <link rel="stylesheet" href="./components/Fab.css">
+    <link rel="stylesheet" href="./components/Snackbar.css">
+    <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="antialiased text-lg leading-relaxed">
-    <!-- NAV -->
-    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="#" class="text-2xl font-bold text-primary">NV<span class="text-[var(--accent-color)]">.</span></a>
-            <div class="hidden md:flex items-center gap-6 font-medium">
-                <a href="#services" class="hover:text-[var(--accent-color)] transition-colors">Services</a>
-                <a href="#work" class="hover:text-[var(--accent-color)] transition-colors">Work</a>
+<body>
+    <a href="#main-content" class="m3-skip-link">Skip to main content</a>
+
+    <!-- PAGE-LOAD SPLASH -->
+    <div id="m3-splash" class="m3-splash" role="presentation" aria-hidden="true">
+        <span class="m3-splash__logo">NV<span class="m3-splash__dot">.</span></span>
+    </div>
+
+    <!-- TOP APP BAR -->
+    <header id="header" class="m3-app-bar">
+        <nav class="m3-app-bar__inner" aria-label="Primary navigation">
+            <div class="m3-app-bar__left">
+                <button type="button" id="nav-drawer-open" class="m3-icon-btn m3-menu-btn" aria-label="Open navigation menu" aria-controls="nav-drawer" aria-expanded="false">
+                    <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+                </button>
+                <a id="brand-logo" href="#" class="m3-brand">NV<span class="m3-brand__dot">.</span></a>
             </div>
-            <a href="#contact" class="btn-primary px-5 py-2 rounded-md font-bold">Contact Me</a>
+
+            <div id="nav-tabs" class="m3-tabs">
+                <span id="nav-indicator" class="m3-tabs__indicator" aria-hidden="true"></span>
+                <a href="#services" class="m3-tab">Services</a>
+                <a href="#work" class="m3-tab">Work</a>
+                <a href="#about" class="m3-tab">About</a>
+                <a href="#skills" class="m3-tab">Skills</a>
+            </div>
+
+            <div class="m3-app-bar__actions">
+                <button type="button" class="m3-icon-btn" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+                    <span class="material-symbols-rounded" aria-hidden="true">light_mode</span>
+                </button>
+                <a href="#contact" class="m3-btn m3-btn--tonal m3-btn--compact m3-app-bar__cta">
+                    <span class="m3-btn__label">Contact Me</span>
+                </a>
+            </div>
         </nav>
     </header>
 
-    <main class="max-w-7xl mx-auto px-6">
+    <!-- MOBILE M3 NAVIGATION DRAWER -->
+    <div id="nav-drawer-scrim" class="m3-drawer-scrim" aria-hidden="true"></div>
+    <aside id="nav-drawer" class="m3-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
+        <div class="m3-drawer__header">
+            <span class="m3-brand">NV<span class="m3-brand__dot">.</span></span>
+            <button type="button" id="nav-drawer-close" class="m3-icon-btn" aria-label="Close navigation menu">
+                <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+        </div>
+        <nav class="m3-drawer__nav" aria-label="Drawer links">
+            <a href="#services" class="m3-drawer__item">
+                <span class="material-symbols-rounded" aria-hidden="true">design_services</span>
+                <span>Services</span>
+            </a>
+            <a href="#work" class="m3-drawer__item">
+                <span class="material-symbols-rounded" aria-hidden="true">work</span>
+                <span>Work</span>
+            </a>
+            <a href="#about" class="m3-drawer__item">
+                <span class="material-symbols-rounded" aria-hidden="true">person</span>
+                <span>About</span>
+            </a>
+            <a href="#skills" class="m3-drawer__item">
+                <span class="material-symbols-rounded" aria-hidden="true">terminal</span>
+                <span>Skills</span>
+            </a>
+            <a href="#contact" class="m3-drawer__item">
+                <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+                <span>Contact Me</span>
+            </a>
+        </nav>
+        <div class="m3-drawer__divider"></div>
+        <div class="m3-drawer__footer">
+            <button type="button" class="m3-btn m3-btn--outlined" style="width: 100%;" data-theme-toggle>
+                <span class="material-symbols-rounded m3-btn__icon" aria-hidden="true">light_mode</span>
+                <span class="m3-btn__label">Toggle Theme</span>
+            </button>
+        </div>
+    </aside>
+
+    <main id="main-content" class="m3-container">
         <!-- HERO -->
-        <section class="min-h-screen flex items-center pt-24">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div data-aos="fade-right">
-                    <h1 class="text-5xl md:text-7xl font-bold tracking-tighter">
-                        <span id="typing-text" class="text-primary"></span><span class="typing-cursor"></span>
+        <section class="m3-hero" aria-labelledby="hero-heading">
+            <div class="m3-hero-grid">
+                <div class="m3-hero-copy">
+                    <h1 id="hero-heading" class="m3-display-large" data-m3-hero style="--m3-delay: 0ms;">
+                        Building Intelligent Solutions with AI.
                     </h1>
-                    <p class="mt-6 text-xl max-w-2xl">
+                    <p class="m3-body-large m3-hero-subtext" data-m3-hero style="--m3-delay: 60ms;">
                         I'm an AI Engineer and Full-Stack Developer, crafting intelligent, high-performance web solutions that drive business growth and efficiency.
                     </p>
-                    <div class="mt-10 flex flex-col sm:flex-row gap-4">
-                        <a href="#contact" class="btn-primary px-8 py-3 rounded-md font-bold text-center">Start a Project</a>
-                        <a href="#work" class="btn-secondary px-8 py-3 rounded-md font-bold text-center">View My Work</a>
+                    <div class="m3-hero-actions" data-m3-hero style="--m3-delay: 120ms;">
+                        <a href="#contact" class="m3-btn m3-btn--filled">
+                            <span class="m3-btn__label">Start a Project</span>
+                        </a>
+                        <a href="#work" class="m3-btn m3-btn--outlined">
+                            <span class="m3-btn__label">View My Work</span>
+                        </a>
                     </div>
-                    <div class="mt-12 flex items-center gap-6">
-                        <p class="font-medium text-primary">Find me on</p>
-                        <div class="h-px w-12 bg-[var(--border-color)]"></div>
-                        <div class="flex gap-4">
-                            <a href="https://github.com/VNIKHIL0" aria-label="GitHub" class="text-neutral-400 hover:text-[var(--accent-color)] transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-                            </a>
-                            <a href="https://www.linkedin.com/in/nikhil-v-/" aria-label="LinkedIn" class="text-neutral-400 hover:text-[var(--accent-color)] transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                            </a>
-                            <a href="https://instagram.com/nik_gud_soul" aria-label="Instagram" class="text-neutral-400 hover:text-[var(--accent-color)] transition-colors">
-                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-                            </a>
+                    <div id="hero-stats" class="m3-stats-row" data-m3-hero style="--m3-delay: 180ms;"></div>
+                </div>
+
+                <div class="m3-hero-media" data-m3-hero style="--m3-delay: 240ms;">
+                    <div class="m3-portrait-stage">
+                        <div id="avatar-morph" class="m3-avatar-ring">
+                            <svg class="m3-avatar-defs" aria-hidden="true">
+                                <defs>
+                                    <clipPath id="m3-avatar-clip" clipPathUnits="objectBoundingBox">
+                                        <path id="m3-avatar-clip-path" d="M 0.99 0.50 C 0.99 0.77, 0.77 0.99, 0.50 0.99 C 0.23 0.99, 0.01 0.77, 0.01 0.50 C 0.01 0.23, 0.23 0.01, 0.50 0.01 C 0.77 0.01, 0.99 0.23, 0.99 0.50 Z"></path>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                            <img src="./images/myphoto.jpg" alt="Nikhil V" class="m3-avatar-img">
+                            <svg class="m3-avatar-outline" viewBox="0 0 100 100" aria-hidden="true">
+                                <path id="m3-avatar-stroke-path" d="M 99 50 C 99 77.06, 77.06 99, 50 99 C 22.94 99, 1 77.06, 1 50 C 1 22.94, 22.94 1, 50 1 C 77.06 1, 99 22.94, 99 50 Z" fill="none" stroke-width="1"></path>
+                            </svg>
                         </div>
                     </div>
                 </div>
-                <div class="flex justify-center" data-aos="fade-left" data-aos-delay="200">
-                    <div class="relative w-80 h-80">
-                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-[var(--accent-color)] rounded-full blur-3xl opacity-40 animate-pulse"></div>
-                        <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-purple-600 rounded-full blur-3xl opacity-30 animate-pulse animation-delay-4000"></div>
-                        <img src="./images/myphoto.jpg" alt="Nikhil V" class="relative w-full h-full object-cover rounded-full border-4 border-[var(--border-color)]">
-                    </div>
-                </div>
+            </div>
+
+            <div class="m3-scroll-cue-wrap" data-m3-hero style="--m3-delay: 300ms;">
+                <a href="#services" class="m3-scroll-cue" aria-label="Scroll to services">
+                    <span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span>
+                </a>
             </div>
         </section>
 
         <!-- SERVICES -->
-        <section id="services" class="py-24">
-            <div data-aos="fade-up">
-                <h2 class="text-4xl font-bold mb-2 text-primary">What I Do</h2>
-                <p class="max-w-2xl mb-12">I specialize in turning complex problems into elegant, AI-driven solutions.</p>
+        <section id="services" class="m3-section" aria-labelledby="services-heading">
+            <div class="m3-section-header" data-m3-reveal style="--m3-delay: 0ms;">
+                <span class="m3-label-large m3-section-eyebrow">Services</span>
+                <h2 id="services-heading" class="m3-headline-medium">What I Do</h2>
+                <p class="m3-body-large m3-section-subtitle">I specialize in turning complex problems into elegant, AI-driven solutions.</p>
             </div>
-            <div class="grid md:grid-cols-3 gap-8" data-aos="fade-up" data-aos-delay="200">
-                <div class="bg-[var(--card-bg-color)] p-8 rounded-lg border border-[var(--border-color)]">
-                    <h3 class="text-2xl font-bold text-primary mb-2">LLM & Agent Integration</h3>
-                    <p>Develop intelligent agents and integrate LLMs to automate tasks and improve user engagement.</p>
-                </div>
-                <div class="bg-[var(--card-bg-color)] p-8 rounded-lg border border-[var(--border-color)]">
-                    <h3 class="text-2xl font-bold text-primary mb-2">Custom AI Models</h3>
-                    <p>Train and deploy machine learning models for tasks like recommendation engines, predictive analytics, and data classification to unlock business insights.</p>
-                </div>
-                <div class="bg-[var(--card-bg-color)] p-8 rounded-lg border border-[var(--border-color)]">
-                    <h3 class="text-2xl font-bold text-primary mb-2">Full-Stack AI Applications</h3>
-                    <p>Build end-to-end web applications with intelligent features, from a scalable backend API to a responsive, modern frontend.</p>
-                </div>
+            <div id="services-grid" class="m3-services-grid"></div>
+        </section>
+
+        <!-- WORK / PROJECTS -->
+        <section id="work" class="m3-section" aria-labelledby="work-heading">
+            <div class="m3-section-header" data-m3-reveal style="--m3-delay: 0ms;">
+                <span class="m3-label-large m3-section-eyebrow">Work</span>
+                <h2 id="work-heading" class="m3-headline-medium">Projects</h2>
+            </div>
+            <div id="project-filters" class="m3-project-filters" role="group" aria-label="Filter projects by category" data-m3-reveal style="--m3-delay: 50ms;"></div>
+            <div id="projects-list"></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="m3-section" aria-labelledby="about-heading">
+            <div class="m3-section-header" data-m3-reveal style="--m3-delay: 0ms;">
+                <span class="m3-label-large m3-section-eyebrow">About</span>
+                <h2 id="about-heading" class="m3-headline-medium">Engineering with Clarity &amp; Craft</h2>
+            </div>
+            <div class="m3-about-grid">
+                <article class="m3-card" data-m3-reveal style="--m3-delay: 0ms;">
+                    <div class="m3-card__content">
+                        <span class="m3-card__icon" aria-hidden="true">
+                            <span class="material-symbols-rounded">person</span>
+                        </span>
+                        <h3 class="m3-title-large m3-service-card__title">Background</h3>
+                        <p id="about-summary" class="m3-body-large"></p>
+                    </div>
+                </article>
+                <div id="about-timeline" class="m3-timeline"></div>
             </div>
         </section>
 
-        <!-- WORK -->
-        <section id="work" class="py-24">
-            <div data-aos="fade-up">
-                <h2 class="text-4xl font-bold mb-12 text-primary">Projects</h2>
+        <!-- SKILLS -->
+        <section id="skills" class="m3-section" aria-labelledby="skills-heading">
+            <div class="m3-section-header" data-m3-reveal style="--m3-delay: 0ms;">
+                <span class="m3-label-large m3-section-eyebrow">Skills</span>
+                <h2 id="skills-heading" class="m3-headline-medium">Technical Stack</h2>
+                <p class="m3-body-large m3-section-subtitle">Tools and technologies I use to ship production AI and cross-platform software.</p>
             </div>
-            <div class="space-y-16">
-                 <!-- Project 1 -->
-                <div class="grid md:grid-cols-12 gap-8 items-center" data-aos="fade-up">
-                    <div class="md:col-span-7 rounded-lg overflow-hidden">
-                        <img class="project-image w-full h-full object-cover transition-transform duration-300" src="./images/chatbot.png" onerror="this.src='https://placehold.co/600x400/0a0a0a/00f5c3?text=Project+AI'" alt="AI Chatbot Project">
-                    </div>
-                    <div class="md:col-span-5">
-                        <h3 class="text-3xl font-bold text-primary mb-4">AI Support Chatbot</h3>
-                        <p class="mb-6">An intelligent AI chatbot for DonutTech.pvt.ltd, integrating frontend and backend with Google Gemini API to provide accurate, instant answers and manage meeting bookings, boosting engagement and efficiency.</p>
-                        <div class="flex flex-wrap gap-3 text-sm font-medium mb-6">
-                            <span class="bg-[var(--border-color)] text-primary px-3 py-1 rounded">Google Gemini API.</span>
-                            <span class="bg-[var(--border-color)] text-primary px-3 py-1 rounded">HTML, CSS, JavaScript</span>
-                            <span class="bg-[var(--border-color)] text-primary px-3 py-1 rounded">Fetch API / Axios</span>
-                            <span class="bg-[var(--border-color)] text-primary px-3 py-1 rounded">Node.js</span>
-                        </div>
-                        <a href="#" class="font-bold text-[var(--accent-color)] hover:underline">View Case Study &rarr;</a>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="grid md:grid-cols-12 gap-8 items-center" data-aos="fade-up">
-                     <div class="md:col-span-5 md:order-last">
-                        <h3 class="text-3xl font-bold text-primary mb-4">E-commerce Recommendation Engine</h3>
-                        <p class="mb-6">Developed a collaborative filtering model to provide personalized product recommendations, increasing user engagement and average order value for an online retailer.</p>
-                        <div class="flex flex-wrap gap-3 text-sm font-medium mb-6">
-                            <span class="bg-[var(--border-color)] text-primary px-3 py-1 rounded">Python</span>
-                            <span class="bg-[var(--border-color)] text-primary px-3 py-1 rounded">Scikit-learn</span>
-                            <span class="bg-[var(--border-color)] text-primary px-3 py-1 rounded">Node.js</span>
-                            <span class="bg-[var(--border-color)] text-primary px-3 py-1 rounded">PostgreSQL</span>
-                        </div>
-                        <a href="#" class="font-bold text-[var(--accent-color)] hover:underline">View on GitHub &rarr;</a>
-                    </div>
-                    <div class="md:col-span-7 rounded-lg overflow-hidden md:order-first">
-                        <img class="project-image w-full h-full object-cover transition-transform duration-300" src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1200&auto=format&fit=crop" onerror="this.src='https://placehold.co/600x400/0a0a0a/00f5c3?text=Project+AI'" alt="Recommendation Engine Project">
-                    </div>
-                </div>
-            </div>
+            <div id="skills-grid" class="m3-skills-grid"></div>
         </section>
 
         <!-- CONTACT -->
-        <section id="contact" class="py-24 text-center">
-            <div class="max-w-2xl mx-auto" data-aos="fade-up">
-                <h2 class="text-4xl font-bold text-primary mb-4">Let's Build the Future</h2>
-                <p class="mb-8">Have an idea? I'd love to hear about it. Let's discuss how AI can transform your business and create value for your users.</p>
-                <a href="mailto:vnikhilpatil@gmail.com" class="btn-primary inline-block px-10 py-4 rounded-md font-bold text-lg">vnikhilpatil@gmail.com</a>
+        <section id="contact" class="m3-section" aria-labelledby="contact-heading">
+            <div class="m3-contact-grid">
+                <div data-m3-reveal style="--m3-delay: 0ms;">
+                    <span class="m3-label-large m3-section-eyebrow">Contact</span>
+                    <h2 id="contact-heading" class="m3-headline-medium">Let's Build the Future</h2>
+                    <p class="m3-body-large m3-section-subtitle">Have an idea? I'd love to hear about it. Let's discuss how AI can transform your business and create value for your users.</p>
+
+                    <div id="contact-socials" class="m3-contact-socials" aria-label="Social links"></div>
+
+                    <button type="button" id="copy-email-btn" class="m3-btn m3-btn--tonal">
+                        <span class="material-symbols-rounded m3-btn__icon" aria-hidden="true">content_copy</span>
+                        <span class="m3-btn__label">vnikhilpatil@gmail.com</span>
+                    </button>
+                </div>
+
+                <div class="m3-card" data-m3-reveal style="--m3-delay: 50ms;">
+                    <form id="contact-form" class="m3-card__content m3-contact-form" novalidate>
+                        <div class="m3-field-group">
+                            <div class="m3-field">
+                                <input id="contact-name" name="name" type="text" class="m3-field__input" placeholder=" " required autocomplete="name">
+                                <label for="contact-name" class="m3-field__label">Name</label>
+                            </div>
+                            <div class="m3-field__meta">
+                                <span class="m3-field__error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <div class="m3-field-group">
+                            <div class="m3-field">
+                                <input id="contact-email" name="email" type="email" class="m3-field__input" placeholder=" " required autocomplete="email">
+                                <label for="contact-email" class="m3-field__label">Email</label>
+                            </div>
+                            <div class="m3-field__meta">
+                                <span class="m3-field__error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <div class="m3-field-group">
+                            <div class="m3-field">
+                                <textarea id="contact-message" name="message" class="m3-field__input m3-field__textarea" placeholder=" " maxlength="500" required></textarea>
+                                <label for="contact-message" class="m3-field__label">Message</label>
+                            </div>
+                            <div class="m3-field__meta">
+                                <span class="m3-field__error" aria-live="polite"></span>
+                                <span id="contact-message-count">0 / 500</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="contact-submit-btn" class="m3-btn m3-btn--filled m3-contact-form__submit">
+                            <span class="material-symbols-rounded m3-btn__icon" aria-hidden="true">send</span>
+                            <span class="m3-btn__label">Send message</span>
+                        </button>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
 
+    <!-- BACK TO TOP SMALL FAB -->
+    <button type="button" id="back-to-top-fab" class="m3-fab" aria-label="Back to top">
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>
+    </button>
+
     <!-- FOOTER -->
-    <footer class="text-center py-8 border-t border-[var(--border-color)]">
-        <p class="text-sm">© 2025 Nikhil V. AI Engineer & Solutions Developer.</p>
+    <footer class="m3-footer">
+        <div class="m3-footer__inner">
+            <div class="m3-footer__top">
+                <a href="#" class="m3-brand">NV<span class="m3-brand__dot">.</span></a>
+                <nav class="m3-footer__links" aria-label="Footer navigation">
+                    <a href="#services" class="m3-footer__link">Services</a>
+                    <a href="#work" class="m3-footer__link">Work</a>
+                    <a href="#about" class="m3-footer__link">About</a>
+                    <a href="#skills" class="m3-footer__link">Skills</a>
+                    <a href="#contact" class="m3-footer__link">Contact</a>
+                </nav>
+                <div id="footer-socials" class="m3-footer__socials" aria-label="Footer social links"></div>
+            </div>
+            <div class="m3-footer__bottom">
+                <p class="m3-body-medium">© 2026 Nikhil V. AI Engineer &amp; Solutions Developer.</p>
+                <p class="m3-body-medium">Designed and built by Nikhil V</p>
+            </div>
+        </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({ duration: 600, once: true, offset: 50 });
-
-        // Header scroll effect
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('header');
-            header.classList.toggle('glass-nav', window.scrollY > 10);
-        });
-
-        // Typing animation
-        const typingTextElement = document.getElementById('typing-text');
-        const textToType = "Building Intelligent Solutions with AI.";
-        let charIndex = 0;
-
-        function type() {
-            if (charIndex < textToType.length) {
-                typingTextElement.textContent += textToType.charAt(charIndex);
-                charIndex++;
-                setTimeout(type, 80);
-            }
-        }
-        document.addEventListener('DOMContentLoaded', type);
-    </script>
+    <script type="module" src="./main.js"></script>
 </body>
 </html>
-
-
-

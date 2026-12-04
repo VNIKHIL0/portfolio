@@ -1,0 +1,61 @@
+/* ==========================================================================
+   M3 Small Floating Action Button (Back to Top)
+   ========================================================================== */
+
+.m3-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 45;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--shape-sm); /* 12px M3 Small FAB shape */
+    border: none;
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 16px, 0) scale(0.85);
+    transition:
+        transform var(--spring-spatial-duration) var(--spring-spatial),
+        opacity var(--spring-effects-duration) var(--spring-effects),
+        border-radius var(--spring-spatial-duration) var(--spring-spatial);
+}
+
+.m3-fab.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.m3-fab::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .m3-fab:hover::before {
+        opacity: var(--state-hover);
+    }
+}
+
+.m3-fab:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.m3-fab:active {
+    transform: scale(0.94);
+    border-radius: var(--shape-md);
+}

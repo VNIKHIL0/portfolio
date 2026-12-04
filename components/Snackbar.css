@@ -1,0 +1,43 @@
+/* ==========================================================================
+   M3 Snackbar Component
+   - inverse-surface, inverse-on-surface, 4px radius, bottom center
+   - Slides up with Spatial Spring, auto-dismiss 4s
+   ========================================================================== */
+
+.m3-snackbar {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 70;
+    min-height: 48px;
+    max-width: calc(100vw - 32px);
+    padding: 12px 16px;
+    border-radius: var(--shape-xs);
+    background-color: var(--inverse-surface);
+    color: var(--inverse-on-surface);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(-50%, 24px, 0);
+    transition:
+        transform var(--spring-spatial-duration) var(--spring-spatial),
+        opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+.m3-snackbar.is-open {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+    pointer-events: auto;
+}
+
+.m3-snackbar__icon {
+    font-size: 20px;
+    color: var(--inverse-primary);
+    flex-shrink: 0;
+}

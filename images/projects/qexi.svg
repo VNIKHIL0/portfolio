@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="tileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#242B2A"/>
+      <stop offset="100%" stop-color="#1A211F"/>
+    </linearGradient>
+    <radialGradient id="tonalWash" cx="30%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#005048" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#242B2A" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="screenClip">
+      <rect x="204" y="34" width="192" height="332" rx="30"/>
+    </clipPath>
+  </defs>
+
+  <rect width="600" height="400" fill="url(#tileBg)"/>
+  <rect width="600" height="400" fill="url(#tonalWash)"/>
+
+  <!-- Pixel Phone Frame (40px rounded bezel) -->
+  <rect x="192" y="22" width="216" height="356" rx="40" fill="#111615" stroke="#3F4947" stroke-width="1.5"/>
+  <rect x="408" y="108" width="2.5" height="34" rx="1.25" fill="#3F4947"/>
+  <rect x="408" y="154" width="2.5" height="52" rx="1.25" fill="#3F4947"/>
+
+  <g clip-path="url(#screenClip)">
+    <rect x="204" y="34" width="192" height="332" fill="#0E1513"/>
+    <circle cx="300" cy="48" r="4.5" fill="#1A211F"/>
+
+    <!-- Top App Bar -->
+    <text x="220" y="76" fill="#DDE4E1" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="14" font-weight="600">QEXI</text>
+    <rect x="294" y="62" width="86" height="20" rx="10" fill="#242B2A"/>
+    <circle cx="306" cy="72" r="3.5" fill="#53DBC9"/>
+    <text x="315" y="75" fill="#DDE4E1" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="9.5" font-weight="500">On-device</text>
+
+    <!-- User Prompt Bubble -->
+    <rect x="248" y="96" width="132" height="42" rx="18" fill="#324B47"/>
+    <text x="262" y="114" fill="#CCE8E3" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="10.5">Summarize these</text>
+    <text x="262" y="129" fill="#CCE8E3" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="10.5">meeting notes offline.</text>
+
+    <!-- Local Model Response Card -->
+    <rect x="218" y="150" width="162" height="106" rx="20" fill="#1A211F"/>
+    <rect x="232" y="164" width="76" height="18" rx="9" fill="#2F3634"/>
+    <text x="241" y="176" fill="#BEC9C5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="9" font-weight="500">Qwen 2.5 · 3B</text>
+    <rect x="232" y="192" width="132" height="8" rx="4" fill="#DDE4E1" opacity="0.85"/>
+    <rect x="232" y="206" width="118" height="8" rx="4" fill="#BEC9C5" opacity="0.55"/>
+    <rect x="232" y="220" width="126" height="8" rx="4" fill="#BEC9C5" opacity="0.55"/>
+    <text x="232" y="244" fill="#53DBC9" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="9.5" font-weight="500">24.8 tokens/sec · Local</text>
+
+    <!-- Model Quick Switcher -->
+    <rect x="218" y="266" width="78" height="32" rx="12" fill="#005048"/>
+    <text x="234" y="286" fill="#71F8E5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="10" font-weight="500">Qwen 3B</text>
+    <rect x="302" y="266" width="78" height="32" rx="12" fill="#242B2A"/>
+    <text x="316" y="286" fill="#BEC9C5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="10">Llama 1B</text>
+
+    <!-- Input Bar -->
+    <rect x="218" y="310" width="162" height="34" rx="17" fill="#242B2A"/>
+    <text x="234" y="331" fill="#899390" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="10.5">Ask locally...</text>
+    <circle cx="363" cy="327" r="11" fill="#53DBC9"/>
+    <path d="M360 327h6m-2.5-3 3 3-3 3" fill="none" stroke="#003731" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="272" y="354" width="56" height="3.5" rx="1.75" fill="#899390" opacity="0.6"/>
+  </g>
+</svg>

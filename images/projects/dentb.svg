@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="tileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#242B2A"/>
+      <stop offset="100%" stop-color="#1A211F"/>
+    </linearGradient>
+    <radialGradient id="tonalWash" cx="35%" cy="75%" r="65%">
+      <stop offset="0%" stop-color="#005048" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#242B2A" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="screenClip">
+      <rect x="204" y="34" width="192" height="332" rx="30"/>
+    </clipPath>
+  </defs>
+
+  <rect width="600" height="400" fill="url(#tileBg)"/>
+  <rect width="600" height="400" fill="url(#tonalWash)"/>
+
+  <!-- Pixel Phone Frame (40px rounded bezel) -->
+  <rect x="192" y="22" width="216" height="356" rx="40" fill="#111615" stroke="#3F4947" stroke-width="1.5"/>
+  <rect x="408" y="108" width="2.5" height="34" rx="1.25" fill="#3F4947"/>
+  <rect x="408" y="154" width="2.5" height="52" rx="1.25" fill="#3F4947"/>
+
+  <g clip-path="url(#screenClip)">
+    <rect x="204" y="34" width="192" height="332" fill="#0E1513"/>
+    <circle cx="300" cy="48" r="4.5" fill="#1A211F"/>
+
+    <!-- Header -->
+    <text x="220" y="76" fill="#DDE4E1" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="14" font-weight="600">DentB Clinic</text>
+    <circle cx="370" cy="71" r="10" fill="#324B47"/>
+    <text x="366" y="75" fill="#CCE8E3" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="10" font-weight="600">D</text>
+
+    <!-- Day Metric Card -->
+    <rect x="218" y="92" width="164" height="74" rx="20" fill="#1A211F"/>
+    <text x="232" y="114" fill="#BEC9C5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="10">Today's Schedule</text>
+    <text x="232" y="143" fill="#53DBC9" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="24" font-weight="600">14 Visits</text>
+    <rect x="326" y="124" width="44" height="22" rx="11" fill="#005048"/>
+    <text x="336" y="138" fill="#71F8E5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="9.5" font-weight="500">94%</text>
+
+    <!-- Appointment Cards -->
+    <rect x="218" y="176" width="164" height="52" rx="16" fill="#242B2A"/>
+    <rect x="230" y="190" width="4" height="24" rx="2" fill="#53DBC9"/>
+    <text x="242" y="199" fill="#DDE4E1" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="11.5" font-weight="500">Aligner Consultation</text>
+    <text x="242" y="215" fill="#BEC9C5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="9.5">10:30 AM · Suite 01</text>
+
+    <rect x="218" y="236" width="164" height="52" rx="16" fill="#1A211F"/>
+    <rect x="230" y="250" width="4" height="24" rx="2" fill="#ADCAE6"/>
+    <text x="242" y="259" fill="#DDE4E1" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="11.5" font-weight="500">Digital Scan Review</text>
+    <text x="242" y="275" fill="#BEC9C5" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="9.5">11:15 AM · Suite 02</text>
+
+    <!-- Primary Pill Action -->
+    <rect x="218" y="300" width="164" height="36" rx="18" fill="#53DBC9"/>
+    <text x="260" y="322" fill="#003731" font-family="Google Sans Flex, Roboto, system-ui, sans-serif" font-size="11" font-weight="600">New Appointment</text>
+
+    <rect x="272" y="354" width="56" height="3.5" rx="1.75" fill="#899390" opacity="0.6"/>
+  </g>
+</svg>
