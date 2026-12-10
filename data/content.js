@@ -93,6 +93,7 @@ export const PORTFOLIO_CONTENT = {
                     stack: ['Flutter', 'Firebase', 'Cloudflare Workers'],
                     outcome: 'Live landing experience at Cloudflare edge paired with streamlined appointment & patient workflow management.',
                     screenshots: [
+                        { src: './images/projects/dentb-hero.jpg', caption: 'DentB Overview — Real-Time Practice Pulse' },
                         { src: './images/projects/dentb-showcase.png', caption: 'DentB Clinic Dashboard & WhatsApp Patient Confirmation' }
                     ]
                 }
