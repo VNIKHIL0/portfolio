@@ -71,35 +71,18 @@ export const PORTFOLIO_CONTENT = {
         filters: ['All', 'AI', 'Mobile', 'Web'],
         items: [
             {
-                id: 'dentb',
-                featured: true,
-                badge: 'Live',
-                categories: ['Mobile', 'Web'],
-                title: 'DentB',
-                description: 'Dental clinic management suite paired with an edge-deployed product landing page.',
-                tags: ['Flutter', 'Firebase', 'Cloudflare Workers'],
-                link: 'https://dentb-landingpage.vnikhilpatil.workers.dev',
-                linkText: 'View Live',
-                image: './images/projects/dentb.svg',
-                caseStudy: {
-                    problem: 'Independent dental practices needed unified chair scheduling, treatment plans, and a fast web presence without bloated legacy software.',
-                    solution: 'Shipped a Flutter clinic management app backed by Firebase alongside an edge-cached landing page hosted on Cloudflare Workers.',
-                    stack: ['Flutter', 'Firebase', 'Cloudflare Workers'],
-                    outcome: 'Live landing experience at Cloudflare edge paired with streamlined appointment & patient workflow management.',
-                    screenshots: [
-                        { src: './images/projects/dentb.svg', caption: 'Daily Chair Schedule & Booking View' }
-                    ]
-                }
-            },
-            {
                 id: 'diqe',
-                featured: false,
-                badge: 'Live',
-                variant: 'standard',
+                variant: 'featured',
+                palette: '#00897B',
+                icon: 'local_hospital',
+                category: 'Healthcare',
+                status: 'Live',
+                shape: 'cookie',
                 categories: ['Mobile', 'Web'],
                 title: 'DIQE',
                 description: 'Digital queue and token system for hospitals and clinics — hospital dashboard plus patient app.',
                 tags: ['Flutter', 'FastAPI', 'Firebase'],
+                highlights: ['Flutter + FastAPI', 'Realtime queue', 'diqe.in'],
                 link: 'https://diqe.in',
                 linkText: 'View Live',
                 image: './images/projects/diqe.svg',
@@ -116,14 +99,19 @@ export const PORTFOLIO_CONTENT = {
             },
             {
                 id: 'qexi',
-                featured: false,
-                variant: 'standard',
+                variant: 'tall',
+                palette: '#1A73E8',
+                icon: 'memory',
+                category: 'On-device AI',
+                status: 'Open source',
+                shape: 'blob',
                 categories: ['AI', 'Mobile'],
                 title: 'QEXI',
                 description: '"Ollama for Android" — run quantized local LLMs fully on-device with zero cloud dependency.',
                 tags: ['Flutter', 'Kotlin', 'Local LLMs'],
+                highlights: ['Flutter + Kotlin', 'Offline-first', 'Zero cloud'],
                 link: '#', // TODO: Replace with GitHub link
-                linkText: 'View GitHub',
+                linkText: 'GitHub',
                 image: './images/projects/qexi.svg',
                 caseStudy: {
                     problem: 'Running open-weight language models privately on mobile requires navigating native C++/JNI runtimes, model quantization, and thermal memory limits.',
@@ -132,6 +120,58 @@ export const PORTFOLIO_CONTENT = {
                     outcome: 'Achieves private, zero-latency-to-cloud token streaming on mid-range and flagship Android hardware.',
                     screenshots: [
                         { src: './images/projects/qexi.svg', caption: 'On-Device Chat & Model Switcher' }
+                    ]
+                }
+            },
+            {
+                id: 'gitops-agent',
+                variant: 'standard',
+                palette: '#1E8E3E',
+                icon: 'build_circle',
+                category: 'DevOps',
+                status: 'Open source',
+                shape: 'circle',
+                categories: ['AI', 'Web'],
+                title: 'GitOps Agent',
+                description: 'Autonomous CI/CD agent that diagnoses pipeline failures and suggests or applies fixes.',
+                tags: ['Python', 'LLM APIs', 'GitHub Actions'],
+                highlights: ['Python + LLM APIs', 'GitHub Actions', 'Auto-PR fixes'],
+                link: '#', // TODO: Replace with GitHub link
+                linkText: 'GitHub',
+                image: './images/projects/gitops-agent.svg',
+                caseStudy: {
+                    problem: 'Broken CI builds interrupt engineering flow with repetitive log triage across dependencies, environment mismatches, and test regressions.',
+                    solution: 'Created a Python agent triggered by GitHub Actions webhooks that parses failure logs, isolates root-cause diffs via structured LLM reasoning, and opens verified PR fixes.',
+                    stack: ['Python', 'LLM APIs', 'GitHub Actions', 'GitHub REST/GraphQL'],
+                    outcome: 'Automates failure root-cause analysis and generates actionable patch PRs directly inside existing workflows.',
+                    screenshots: [
+                        { src: './images/projects/gitops-agent.svg', caption: 'Failure Triage & Patch Pull Request' }
+                    ]
+                }
+            },
+            {
+                id: 'dentb',
+                variant: 'standard',
+                palette: '#E6A100',
+                icon: 'medical_services',
+                category: 'Clinic software',
+                status: 'Live',
+                shape: 'cookie',
+                categories: ['Mobile', 'Web'],
+                title: 'DentB',
+                description: 'Dental clinic management suite paired with an edge-deployed product landing page.',
+                tags: ['Flutter', 'Firebase', 'Cloudflare Workers'],
+                highlights: ['Flutter + Firebase', 'Cloudflare Workers', 'Edge landing'],
+                link: 'https://dentb-landingpage.vnikhilpatil.workers.dev',
+                linkText: 'View Live',
+                image: './images/projects/dentb.svg',
+                caseStudy: {
+                    problem: 'Independent dental practices needed unified chair scheduling, treatment plans, and a fast web presence without bloated legacy software.',
+                    solution: 'Shipped a Flutter clinic management app backed by Firebase alongside an edge-cached landing page hosted on Cloudflare Workers.',
+                    stack: ['Flutter', 'Firebase', 'Cloudflare Workers'],
+                    outcome: 'Live landing experience at Cloudflare edge paired with streamlined appointment & patient workflow management.',
+                    screenshots: [
+                        { src: './images/projects/dentb.svg', caption: 'Daily Chair Schedule & Booking View' }
                     ]
                 }
             }

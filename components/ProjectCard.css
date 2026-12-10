@@ -1,0 +1,570 @@
+/* ==========================================================================
+   Google Pixel / Material 3 Expressive Project Card Component
+   - Per-project dynamic tonal palette (dark tone 20-30, light tone 90)
+   - Layered surface: 36px/48px outer card, 28px media with 8px inset
+   - No neutral gray cards, no borders, no shadows
+   ========================================================================== */
+
+.pcard-bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+@media (min-width: 900px) {
+    .pcard-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+    }
+
+    .pcard-bento.has-stagger {
+        padding-bottom: 48px;
+    }
+
+    .pcard-bento.has-stagger .pcard--tall {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    .pcard-bento.has-stagger .pcard--col2-top {
+        grid-column: 2;
+        grid-row: 1;
+        margin-top: 48px;
+    }
+
+    .pcard-bento.has-stagger .pcard--col2-next {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+/* Per-Card Tonal Role Mapping (Dark Default -> Light Override) */
+.pcard {
+    --pc-container: var(--pc-d-container);
+    --pc-media: var(--pc-d-media);
+    --pc-on: var(--pc-d-on);
+    --pc-muted: var(--pc-d-muted);
+    --pc-accent: var(--pc-d-accent);
+    --pc-on-accent: var(--pc-d-on-accent);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 8px;
+    border-radius: 28px;
+    background-color: var(--pc-container);
+    color: var(--pc-on);
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transform: translate3d(0, var(--pcard-y, 0px), 0) scale(var(--pcard-scale, 1));
+    transition:
+        transform var(--spring-spatial-duration) var(--spring-spatial),
+        border-radius var(--spring-spatial-duration) var(--spring-spatial),
+        background-color var(--spring-effects-duration) var(--spring-effects);
+    will-change: transform;
+}
+
+:root[data-theme="light"] .pcard {
+    --pc-container: var(--pc-l-container);
+    --pc-media: var(--pc-l-media);
+    --pc-on: var(--pc-l-on);
+    --pc-muted: var(--pc-l-muted);
+    --pc-accent: var(--pc-l-accent);
+    --pc-on-accent: var(--pc-l-on-accent);
+}
+
+@media (min-width: 768px) {
+    .pcard {
+        border-radius: 36px;
+    }
+
+    .pcard--featured {
+        border-radius: 48px;
+        grid-template-columns: 55fr 45fr;
+        align-items: center;
+    }
+
+    .pcard--standard {
+        grid-template-columns: 1fr;
+    }
+
+    .pcard--tall {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+    }
+}
+
+/* M3 State Layer (8% hover, 10% focus/press in on-container color) */
+.pcard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--pc-on);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pcard:hover {
+        --pcard-y: -4px;
+        border-radius: 44px;
+    }
+
+    .pcard--featured:hover {
+        border-radius: 52px;
+    }
+
+    .pcard:hover::before {
+        opacity: 0.08;
+    }
+
+    .pcard:hover .pcard__phone-lift {
+        transform: translate3d(0, -12px, 0) rotate(var(--phone-tilt, 0deg));
+    }
+
+    .pcard:hover .pcard__shape {
+        transform: translate3d(-50%, -50%, 0) rotate(6deg);
+    }
+}
+
+.pcard:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.pcard:focus-visible::before {
+    opacity: 0.10;
+}
+
+.pcard.is-pressed,
+.pcard:active {
+    --pcard-scale: 0.98;
+}
+
+.pcard.is-pressed::before,
+.pcard:active::before {
+    opacity: 0.10;
+}
+
+/* Entrance Animation (rise 32px, fade in, 70ms stagger, Spatial Spring) */
+html.m3-motion-ready .pcard[data-pcard-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+}
+
+html.m3-motion-ready .pcard[data-pcard-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, var(--pcard-y, 0px), 0) scale(var(--pcard-scale, 1));
+    transition:
+        transform var(--spring-spatial-duration) var(--spring-spatial) var(--pcard-delay, 0ms),
+        opacity var(--spring-effects-duration) var(--spring-effects) var(--pcard-delay, 0ms),
+        border-radius var(--spring-spatial-duration) var(--spring-spatial),
+        background-color var(--spring-effects-duration) var(--spring-effects);
+}
+
+/* Once revealed, hover/press must respond immediately without entrance delay */
+html.m3-motion-ready .pcard[data-pcard-reveal].is-settled,
+.pcard:hover,
+.pcard.is-pressed {
+    transition-delay: 0ms;
+}
+
+/* --------------------------------------------------------------------------
+   Layered Media Container (28px radius, 8px inset from card edge)
+   -------------------------------------------------------------------------- */
+.pcard__media {
+    position: relative;
+    z-index: 1;
+    border-radius: 28px;
+    background-color: var(--pc-media);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    min-height: 220px;
+}
+
+@media (min-width: 768px) {
+    .pcard--featured .pcard__media {
+        aspect-ratio: 4 / 3;
+        height: 100%;
+        min-height: 360px;
+    }
+
+    .pcard--standard .pcard__media {
+        aspect-ratio: 16 / 10;
+        min-height: 220px;
+    }
+
+    .pcard--tall .pcard__media {
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 340px;
+    }
+}
+
+/* Flat Pixel Shape Behind Phone Mockup (40% palette accent) */
+.pcard__shape {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: 82%;
+    max-width: 340px;
+    aspect-ratio: 1 / 1;
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+    opacity: 0.40;
+    pointer-events: none;
+    transition: transform var(--spring-spatial-duration) var(--spring-spatial);
+    will-change: transform;
+}
+
+.pcard__shape svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pcard__shape path,
+.pcard__shape circle {
+    fill: var(--pc-accent);
+}
+
+/* Phone Mockup: cropped at bottom, overlapping lower edge, 3-4deg tilt on secondary */
+.pcard__phone-parallax {
+    position: absolute;
+    left: 50%;
+    bottom: -24%;
+    width: 56%;
+    max-width: 240px;
+    transform: translate3d(-50%, var(--pcard-px-y, 0px), 0);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.pcard--featured .pcard__phone-parallax {
+    width: 48%;
+    max-width: 256px;
+    bottom: -20%;
+}
+
+@media (min-width: 900px) {
+    .pcard--tall .pcard__shape {
+        top: auto;
+        bottom: 6%;
+        width: 92%;
+        max-width: 420px;
+        transform: translate3d(-50%, 0, 0) rotate(0deg);
+    }
+
+    .pcard--tall:hover .pcard__shape {
+        transform: translate3d(-50%, 0, 0) rotate(6deg);
+    }
+
+    .pcard--tall .pcard__phone-parallax {
+        width: 76%;
+        max-width: 340px;
+        bottom: -10%;
+    }
+}
+
+.pcard__phone-lift {
+    transform: translate3d(0, 0, 0) rotate(var(--phone-tilt, 0deg));
+    transition: transform var(--spring-spatial-duration) var(--spring-spatial);
+    will-change: transform;
+}
+
+.pcard--secondary-a {
+    --phone-tilt: -3.5deg;
+}
+
+.pcard--secondary-b {
+    --phone-tilt: 3.5deg;
+}
+
+.pcard__phone-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Card Content Body
+   -------------------------------------------------------------------------- */
+.pcard__body {
+    position: relative;
+    z-index: 1;
+    padding: 20px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+@media (min-width: 768px) {
+    .pcard--featured .pcard__body {
+        padding: 32px 32px 32px 36px;
+        gap: 18px;
+    }
+
+    .pcard--standard .pcard__body,
+    .pcard--tall .pcard__body {
+        padding: 22px 20px 20px;
+    }
+}
+
+/* Top Row: Icon Badge + Category Label | Status Chip */
+.pcard__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pcard__cat-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pcard__icon-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--pc-accent);
+    color: var(--pc-on-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.pcard__category {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--pc-on);
+}
+
+.pcard__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--pc-on) 12%, transparent);
+    color: var(--pc-on);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.pcard__status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--pc-accent);
+}
+
+/* Title & 2-Line Description */
+.pcard__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--pc-on);
+}
+
+.pcard__desc {
+    margin: 0;
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--pc-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Tech Assist Chips (1px outline in on-container @ 30%, 8px radius, label-medium) */
+.pcard__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pcard__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--pc-on) 30%, transparent);
+    color: var(--pc-on);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* Actions Row (Filled Pill CTA + Circular Details Arrow Icon Button) */
+.pcard__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.pcard__cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 9999px;
+    background-color: var(--pc-accent);
+    color: var(--pc-on-accent);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        transform var(--spring-spatial-duration) var(--spring-spatial),
+        border-radius var(--spring-spatial-duration) var(--spring-spatial);
+}
+
+.pcard__cta > span,
+.pcard__details-btn > span {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.pcard__cta::before,
+.pcard__details-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--spring-effects-duration) var(--spring-effects);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pcard__cta:hover::before,
+    .pcard__details-btn:hover::before {
+        opacity: 0.08;
+    }
+
+    .pcard__details-btn:hover .material-symbols-rounded {
+        transform: translate3d(3px, 0, 0);
+    }
+}
+
+.pcard__cta:focus-visible,
+.pcard__details-btn:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.pcard__cta:active {
+    transform: scale(0.97);
+    border-radius: 16px;
+}
+
+.pcard__details-btn {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--pc-on) 28%, transparent);
+    background-color: transparent;
+    color: var(--pc-on);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    flex-shrink: 0;
+    transition: transform var(--spring-spatial-duration) var(--spring-spatial);
+}
+
+.pcard__details-btn .material-symbols-rounded {
+    font-size: 20px;
+    transition: transform var(--spring-spatial-duration) var(--spring-spatial);
+}
+
+.pcard__details-btn:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 767px) {
+    .pcard__actions {
+        width: 100%;
+    }
+
+    .pcard__cta {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+/* Highlights Footer Row (body-small with divider dot) */
+.pcard__highlights {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--pc-on) 14%, transparent);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--pc-muted);
+}
+
+.pcard__dot {
+    opacity: 0.6;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    html.m3-motion-ready .pcard[data-pcard-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .pcard,
+    .pcard__shape,
+    .pcard__phone-lift,
+    .pcard__phone-parallax,
+    .pcard__cta,
+    .pcard__details-btn,
+    .pcard__details-btn .material-symbols-rounded {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .pcard--secondary-a .pcard__phone-lift {
+        transform: rotate(-3.5deg) !important;
+    }
+
+    .pcard--secondary-b .pcard__phone-lift {
+        transform: rotate(3.5deg) !important;
+    }
+}
