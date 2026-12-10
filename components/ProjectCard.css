@@ -292,6 +292,24 @@ html.m3-motion-ready .pcard[data-pcard-reveal].is-settled,
     height: auto;
 }
 
+/* Custom uploaded showcase mockup (e.g. DentB dashboard + phone) */
+.pcard__showcase-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: -3%;
+    width: 92%;
+    max-width: 560px;
+    transform: translate3d(-50%, var(--pcard-px-y, 0px), 0);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.pcard__showcase-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 /* --------------------------------------------------------------------------
    Card Content Body
    -------------------------------------------------------------------------- */

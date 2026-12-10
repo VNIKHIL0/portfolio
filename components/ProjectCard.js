@@ -299,6 +299,18 @@ export function renderProjectCard(project, options = {}) {
         .map((item, idx) => `${idx > 0 ? '<span class="pcard__dot" aria-hidden="true">·</span>' : ''}<span>${escapeHtml(item)}</span>`)
         .join('');
 
+    const mediaHtml = project.useCustomImage
+        ? `<div class="pcard__showcase-wrap" data-pcard-parallax>
+               <div class="pcard__phone-lift">
+                   <img class="pcard__showcase-img" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)} preview" loading="lazy">
+               </div>
+           </div>`
+        : `<div class="pcard__phone-parallax" data-pcard-parallax>
+               <div class="pcard__phone-lift">
+                   ${buildPhoneMockupSvg(project, pal)}
+               </div>
+           </div>`;
+
     return `
         <article class="${classes}"
             role="button"
@@ -311,11 +323,7 @@ export function renderProjectCard(project, options = {}) {
                 <div class="pcard__shape">
                     ${buildShapeSvg(project.shape || 'cookie')}
                 </div>
-                <div class="pcard__phone-parallax" data-pcard-parallax>
-                    <div class="pcard__phone-lift">
-                        ${buildPhoneMockupSvg(project, pal)}
-                    </div>
-                </div>
+                ${mediaHtml}
             </div>
 
             <div class="pcard__body">
