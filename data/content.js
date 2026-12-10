@@ -71,9 +71,31 @@ export const PORTFOLIO_CONTENT = {
         filters: ['All', 'AI', 'Mobile', 'Web'],
         items: [
             {
-                id: 'diqe',
+                id: 'dentb',
                 featured: true,
                 badge: 'Live',
+                categories: ['Mobile', 'Web'],
+                title: 'DentB',
+                description: 'Dental clinic management suite paired with an edge-deployed product landing page.',
+                tags: ['Flutter', 'Firebase', 'Cloudflare Workers'],
+                link: 'https://dentb-landingpage.vnikhilpatil.workers.dev',
+                linkText: 'View Live',
+                image: './images/projects/dentb.svg',
+                caseStudy: {
+                    problem: 'Independent dental practices needed unified chair scheduling, treatment plans, and a fast web presence without bloated legacy software.',
+                    solution: 'Shipped a Flutter clinic management app backed by Firebase alongside an edge-cached landing page hosted on Cloudflare Workers.',
+                    stack: ['Flutter', 'Firebase', 'Cloudflare Workers'],
+                    outcome: 'Live landing experience at Cloudflare edge paired with streamlined appointment & patient workflow management.',
+                    screenshots: [
+                        { src: './images/projects/dentb.svg', caption: 'Daily Chair Schedule & Booking View' }
+                    ]
+                }
+            },
+            {
+                id: 'diqe',
+                featured: false,
+                badge: 'Live',
+                variant: 'standard',
                 categories: ['Mobile', 'Web'],
                 title: 'DIQE',
                 description: 'Digital queue and token system for hospitals and clinics — hospital dashboard plus patient app.',
@@ -95,7 +117,7 @@ export const PORTFOLIO_CONTENT = {
             {
                 id: 'qexi',
                 featured: false,
-                variant: 'tall',
+                variant: 'standard',
                 categories: ['AI', 'Mobile'],
                 title: 'QEXI',
                 description: '"Ollama for Android" — run quantized local LLMs fully on-device with zero cloud dependency.',
@@ -109,71 +131,7 @@ export const PORTFOLIO_CONTENT = {
                     stack: ['Flutter', 'Kotlin', 'JNI / Native Inference', 'Quantized GGUF'],
                     outcome: 'Achieves private, zero-latency-to-cloud token streaming on mid-range and flagship Android hardware.',
                     screenshots: [
-                        { src: './images/projects/qexi.svg', caption: 'On-Device Chat & Model Switcher' },
-                        { src: './images/projects/finetune-studio.svg', caption: 'Model Quantization & Telemetry' }
-                    ]
-                }
-            },
-            {
-                id: 'gitops-agent',
-                featured: false,
-                variant: 'standard',
-                categories: ['AI', 'Web'],
-                title: 'GitOps Agent',
-                description: 'Autonomous CI/CD agent that diagnoses pipeline failures and suggests or applies fixes.',
-                tags: ['Python', 'LLM APIs', 'GitHub Actions'],
-                link: '#', // TODO: Replace with GitHub link
-                linkText: 'View GitHub',
-                image: './images/projects/gitops-agent.svg',
-                caseStudy: {
-                    problem: 'Broken CI builds interrupt engineering flow with repetitive log triage across dependencies, environment mismatches, and test regressions.',
-                    solution: 'Created a Python agent triggered by GitHub Actions webhooks that parses failure logs, isolates root-cause diffs via structured LLM reasoning, and opens verified PR fixes.',
-                    stack: ['Python', 'LLM APIs', 'GitHub Actions', 'GitHub REST/GraphQL'],
-                    outcome: 'Automates failure root-cause analysis and generates actionable patch PRs directly inside existing workflows.',
-                    screenshots: [
-                        { src: './images/projects/gitops-agent.svg', caption: 'Failure Triage & Patch Pull Request' }
-                    ]
-                }
-            },
-            {
-                id: 'dentb',
-                featured: false,
-                variant: 'standard',
-                categories: ['Mobile', 'Web'],
-                title: 'DentB',
-                description: 'Dental clinic management suite paired with an edge-deployed product landing page.',
-                tags: ['Flutter', 'Firebase', 'Cloudflare Workers'],
-                link: 'https://dentb-landingpage.vnikhilpatil.workers.dev',
-                linkText: 'View Live',
-                image: './images/projects/dentb.svg',
-                caseStudy: {
-                    problem: 'Independent dental practices needed unified chair scheduling, treatment plans, and a fast web presence without bloated legacy software.',
-                    solution: 'Shipped a Flutter clinic management app backed by Firebase alongside an edge-cached landing page hosted on Cloudflare Workers.',
-                    stack: ['Flutter', 'Firebase', 'Cloudflare Workers'],
-                    outcome: 'Live landing experience at Cloudflare edge paired with streamlined appointment & patient workflow management.',
-                    screenshots: [
-                        { src: './images/projects/dentb.svg', caption: 'Daily Chair Schedule & Booking View' }
-                    ]
-                }
-            },
-            {
-                id: 'finetune-studio',
-                featured: false,
-                variant: 'tall',
-                categories: ['AI'],
-                title: 'FineTune Studio',
-                description: 'Desktop workbench for configuring, monitoring, and exporting local LoRA LLM fine-tunes.',
-                tags: ['Python', 'PyTorch', 'LoRA'],
-                link: '#', // TODO: Replace with project link
-                linkText: 'View Project',
-                image: './images/projects/finetune-studio.svg',
-                caseStudy: {
-                    problem: 'Fine-tuning open models locally involves brittle CLI scripts, manual VRAM tuning, and scattered training logs.',
-                    solution: 'Designed a visual desktop studio exposing LoRA rank, 4-bit quantization presets, dataset validation, and live loss curves in one workflow.',
-                    stack: ['Python', 'PyTorch', 'PEFT / LoRA', '4-bit Quantization'],
-                    outcome: 'Turns multi-step local fine-tuning experiments into a reproducible visual pipeline.',
-                    screenshots: [
-                        { src: './images/projects/finetune-studio.svg', caption: 'Live LoRA Training & Loss Curve' }
+                        { src: './images/projects/qexi.svg', caption: 'On-Device Chat & Model Switcher' }
                     ]
                 }
             }

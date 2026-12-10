@@ -84,6 +84,12 @@ function renderProjectsGrid(activeFilter = 'All', isFilterUpdate = false) {
                             <div class="m3-bento-card__body">
                                 <div class="m3-project-title-row">
                                     <h3 class="m3-title-large">${escapeHtml(project.title)}</h3>
+                                    ${project.badge ? `
+                                        <span class="m3-badge-live">
+                                            <span class="m3-badge-live__dot" aria-hidden="true"></span>
+                                            ${escapeHtml(project.badge)}
+                                        </span>
+                                    ` : ''}
                                 </div>
                                 <p class="m3-body-large">${escapeHtml(project.description)}</p>
                                 <div class="m3-project-chips">
