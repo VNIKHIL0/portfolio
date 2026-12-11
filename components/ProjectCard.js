@@ -293,23 +293,37 @@ export function renderProjectCard(project, options = {}) {
     const isLive = statusText.toLowerCase() === 'live';
 
     const variantClass = `pcard--${variant}`;
-    const classes = ['pcard', variantClass, bentoSlotClass, tiltVariantClass].filter(Boolean).join(' ');
+    const fullMediaClass = project.useFullBleedImage ? 'pcard--full-media' : '';
+    const classes = ['pcard', variantClass, fullMediaClass, bentoSlotClass, tiltVariantClass].filter(Boolean).join(' ');
 
     const highlightsHtml = (project.highlights || [])
         .map((item, idx) => `${idx > 0 ? '<span class="pcard__dot" aria-hidden="true">·</span>' : ''}<span>${escapeHtml(item)}</span>`)
         .join('');
 
-    const mediaHtml = project.useCustomImage
-        ? `<div class="pcard__showcase-wrap" data-pcard-parallax>
-               <div class="pcard__phone-lift">
-                   <img class="pcard__showcase-img" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)} preview" loading="lazy">
-               </div>
-           </div>`
-        : `<div class="pcard__phone-parallax" data-pcard-parallax>
-               <div class="pcard__phone-lift">
-                   ${buildPhoneMockupSvg(project, pal)}
-               </div>
-           </div>`;
+    let mediaHtml = '';
+    if (project.useFullBleedImage) {
+        mediaHtml = `
+            <div class="pcard__full-parallax" data-pcard-parallax>
+                <img class="pcard__full-img" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)} preview" loading="lazy">
+            </div>
+        `;
+    } else if (project.useCustomImage) {
+        mediaHtml = `
+            <div class="pcard__showcase-wrap" data-pcard-parallax>
+                <div class="pcard__phone-lift">
+                    <img class="pcard__showcase-img" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)} preview" loading="lazy">
+                </div>
+            </div>
+        `;
+    } else {
+        mediaHtml = `
+            <div class="pcard__phone-parallax" data-pcard-parallax>
+                <div class="pcard__phone-lift">
+                    ${buildPhoneMockupSvg(project, pal)}
+                </div>
+            </div>
+        `;
+    }
 
     return `
         <article class="${classes}"

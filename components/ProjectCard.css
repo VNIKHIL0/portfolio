@@ -201,6 +201,11 @@ html.m3-motion-ready .pcard[data-pcard-reveal].is-settled,
         min-height: 220px;
     }
 
+    .pcard--full-media .pcard__media {
+        aspect-ratio: 1.85 / 1;
+        min-height: 0;
+    }
+
     .pcard--tall .pcard__media {
         aspect-ratio: auto;
         height: 100%;
@@ -308,6 +313,36 @@ html.m3-motion-ready .pcard[data-pcard-reveal].is-settled,
     display: block;
     width: 100%;
     height: auto;
+}
+
+/* Full-bleed showcase banner inside 28px rounded media tile (DIQE, QEXI) */
+.pcard--full-media .pcard__media {
+    aspect-ratio: 1.85 / 1;
+    min-height: 0;
+}
+
+.pcard__full-parallax {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: scale(1);
+    transition: transform var(--spring-spatial-duration) var(--spring-spatial);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.pcard__full-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pcard:hover .pcard__full-parallax {
+        transform: scale(1.03);
+    }
 }
 
 /* --------------------------------------------------------------------------

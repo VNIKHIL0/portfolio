@@ -113,15 +113,16 @@ export const PORTFOLIO_CONTENT = {
                 highlights: ['Flutter + FastAPI', 'Realtime queue', 'diqe.in'],
                 link: 'https://diqe.in',
                 linkText: 'View Live',
-                image: './images/projects/diqe.svg',
+                image: './images/projects/diqe-showcase.jpg',
+                useFullBleedImage: true,
                 caseStudy: {
                     problem: 'Outpatient clinics and hospitals rely on paper tokens and crowded waiting areas, leaving patients blind to wait times and receptionists overwhelmed.',
                     solution: 'Built a real-time two-sided system: a FastAPI + Firebase backend synchronizing doctor counters with a Flutter patient mobile pass and clinic dashboard.',
                     stack: ['Flutter', 'FastAPI', 'Firebase', 'Cloud Firestore', 'REST APIs'],
                     outcome: 'Deployed live at diqe.in with sub-second queue updates, live token position tracking, and reduced front-desk check-in friction.',
                     screenshots: [
-                        { src: './images/projects/diqe.svg', caption: 'Patient Live Token & Queue Pass' },
-                        { src: './images/projects/dentb-showcase.png', caption: 'Clinic Counter & Scheduling Flow' }
+                        { src: './images/projects/diqe-showcase.jpg', caption: 'DIQE — Live Clinic Queue & Token App' },
+                        { src: './images/projects/diqe.svg', caption: 'Patient Live Token & Queue Pass' }
                     ]
                 }
             },
@@ -140,13 +141,15 @@ export const PORTFOLIO_CONTENT = {
                 highlights: ['Flutter + Kotlin', 'Offline-first', 'Zero cloud'],
                 link: '#', // TODO: Replace with GitHub link
                 linkText: 'GitHub',
-                image: './images/projects/qexi.svg',
+                image: './images/projects/qexi-showcase.jpg',
+                useFullBleedImage: true,
                 caseStudy: {
                     problem: 'Running open-weight language models privately on mobile requires navigating native C++/JNI runtimes, model quantization, and thermal memory limits.',
                     solution: 'Engineered a Flutter UI bridged to native Kotlin inference bindings, letting users download, manage, and chat with quantized models completely offline.',
                     stack: ['Flutter', 'Kotlin', 'JNI / Native Inference', 'Quantized GGUF'],
                     outcome: 'Achieves private, zero-latency-to-cloud token streaming on mid-range and flagship Android hardware.',
                     screenshots: [
+                        { src: './images/projects/qexi-showcase.jpg', caption: 'QEXI — Private AI on Desktop & Mobile' },
                         { src: './images/projects/qexi.svg', caption: 'On-Device Chat & Model Switcher' }
                     ]
                 }
