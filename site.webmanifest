@@ -1,0 +1,16 @@
+{
+  "name": "Nikhil V | AI, Android & Software Developer",
+  "short_name": "Nikhil V",
+  "description": "Portfolio of Nikhil V — AI Developer, Android Developer, and Software Developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
+  "icons": [
+    {
+      "src": "/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ export const PORTFOLIO_CONTENT = {
     meta: {
         name: 'Nikhil V',
         brand: 'NV',
-        role: 'AI Engineer & Solutions Developer',
+        role: 'AI Developer, Android Developer & Software Developer',
         email: 'vnikhilpatil@gmail.com',
         footerCredit: 'Designed and built by Nikhil V',
         year: 2026
@@ -28,12 +28,12 @@ export const PORTFOLIO_CONTENT = {
 
     hero: {
         headline: 'Building Intelligent Solutions with AI.',
-        subtext: "I'm an AI Engineer and Full-Stack Developer, crafting intelligent, high-performance web solutions that drive business growth and efficiency.",
+        subtext: "I'm Nikhil V — an AI Developer, Android Developer, and Software Developer crafting intelligent mobile, web, and on-device AI solutions.",
         primaryCta: { label: 'Start a Project', href: '#contact' },
         secondaryCta: { label: 'View My Work', href: '#work' },
         portrait: {
             src: './images/myphoto.jpg',
-            alt: 'Nikhil V'
+            alt: 'Nikhil V — AI Developer, Android Developer, and Software Developer'
         },
         stats: [
             { value: '4+', label: 'Projects shipped' },
@@ -53,14 +53,14 @@ export const PORTFOLIO_CONTENT = {
                 description: 'Develop intelligent agents and integrate LLMs to automate tasks and improve user engagement.'
             },
             {
-                icon: 'model_training',
-                title: 'Custom AI Models',
-                description: 'Train and deploy machine learning models for tasks like recommendation engines, predictive analytics, and data classification to unlock business insights.'
+                icon: 'smartphone',
+                title: 'Android & Cross-Platform Apps',
+                description: 'Build native-grade Android apps with Kotlin, Flutter, and on-device AI models that run offline and scale seamlessly.'
             },
             {
                 icon: 'devices',
-                title: 'Full-Stack AI Applications',
-                description: 'Build end-to-end web applications with intelligent features, from a scalable backend API to a responsive, modern frontend.'
+                title: 'Full-Stack Software Engineering',
+                description: 'Design end-to-end software products from scalable FastAPI & Node.js backends to responsive modern web apps.'
             }
         ]
     },
@@ -160,19 +160,19 @@ export const PORTFOLIO_CONTENT = {
     about: {
         eyebrow: 'About',
         title: 'Engineering with Clarity & Craft',
-        summary: "I'm a final-year AI & Data Science student and full-stack builder focused on taking intelligent systems from model prototype to shipped product—spanning mobile on-device LLMs, autonomous developer agents, and real-time healthcare tools.",
+        summary: "I'm Nikhil V, a final-year AI & Data Science student, Android Developer, and Software Developer focused on shipping production apps—from on-device Android LLMs (QEXI) to real-time healthcare platforms (DIQE & DentB).",
         experience: [
             {
                 period: '2024 — Present',
-                role: 'Founder & Full-Stack AI Builder',
-                place: 'DIQE · QEXI · DentB',
-                detail: 'Designed, built, and shipped live healthcare queueing (diqe.in), dental clinic management, and offline Android LLM tooling.'
+                role: 'Founder, Android & AI Software Developer',
+                place: 'DentB · DIQE · QEXI',
+                detail: 'Designed, built, and shipped live healthcare queueing (diqe.in), dental clinic management (DentB), and offline Android LLM tooling (QEXI).'
             },
             {
                 period: '2023 — 2026',
                 role: 'B.Tech in AI & Data Science',
                 place: 'Final Year',
-                detail: 'Focused on applied machine learning, local model optimization, distributed APIs, and human-centered product engineering.'
+                detail: 'Focused on applied machine learning, Android native inference, distributed APIs, and human-centered software engineering.'
             }
         ]
     },
@@ -189,8 +189,8 @@ export const PORTFOLIO_CONTENT = {
             },
             {
                 icon: 'smartphone',
-                title: 'Mobile & Frontend',
-                items: ['Flutter', 'Kotlin', 'JavaScript / TypeScript', 'HTML & CSS', 'Material 3 UI', 'Responsive Web']
+                title: 'Android & Frontend',
+                items: ['Kotlin', 'Flutter', 'Android SDK', 'JavaScript / TypeScript', 'HTML & CSS', 'Material 3 UI']
             },
             {
                 icon: 'cloud',
